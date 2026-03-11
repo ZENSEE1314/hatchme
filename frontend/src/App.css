@@ -1,0 +1,792 @@
+/* =============================================
+   HATCHME FRONTEND - CSS STYLES
+   ============================================= */
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --dark: #1f2937;
+  --gray: #6b7280;
+  --light: #f3f4f6;
+  --white: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.header {
+  background: var(--white);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-egg {
+  font-size: 2rem;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.stat-value.cashback {
+  color: var(--success);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--light);
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+.navigation {
+  background: var(--white);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--gray);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* =============================================
+   MAIN CONTENT
+   ============================================= */
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--light);
+  color: var(--dark);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* =============================================
+   CARDS & SECTIONS
+   ============================================= */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.section {
+  margin: 2rem 0;
+}
+
+.section h3 {
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+/* =============================================
+   LOGIN / REGISTER
+   ============================================= */
+.login-page, .register-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.login-card, .register-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card h1, .register-card h1 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.login-card p, .register-card p {
+  text-align: center;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+}
+
+.login-card form, .register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-card input, .register-card input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.login-card input:focus, .register-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.register-link, .login-link {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--gray);
+}
+
+.register-link a, .login-link a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: var(--danger);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* =============================================
+   HOME PAGE
+   ============================================= */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.welcome-banner h2 {
+  margin-bottom: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-icon {
+  font-size: 2rem;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+/* =============================================
+   EGG GRID
+   ============================================= */
+.egg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.egg-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.egg-card.tier-bronze { border-top: 4px solid #cd7f32; }
+.egg-card.tier-silver { border-top: 4px solid #c0c0c0; }
+.egg-card.tier-gold { border-top: 4px solid #ffd700; }
+.egg-card.tier-diamond { border-top: 4px solid #b9f2ff; }
+.egg-card.tier-mystic { border-top: 4px solid #9966cc; }
+
+.egg-icon {
+  font-size: 3rem;
+}
+
+.egg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.egg-tier {
+  font-weight: 600;
+}
+
+.egg-value {
+  color: var(--gray);
+}
+
+.egg-timer {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.egg-cashback {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* =============================================
+   QUEST LIST
+   ============================================= */
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quest-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quest-card.completed {
+  border: 2px solid var(--success);
+}
+
+.quest-card.claimed {
+  opacity: 0.6;
+}
+
+.quest-icon {
+  font-size: 2rem;
+}
+
+.quest-info {
+  flex: 1;
+}
+
+.quest-info h4 {
+  margin-bottom: 0.25rem;
+}
+
+.quest-info p {
+  color: var(--gray);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.quest-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-bar {
+  width: 100px;
+  height: 8px;
+  background: var(--light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+.btn-claim {
+  background: var(--success);
+  color: var(--white);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.claimed-badge {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* =============================================
+   MONSTER GRID
+   ============================================= */
+.monster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.monster-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.monster-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+  text-align: center;
+}
+
+.monster-card:hover {
+  transform: translateY(-4px);
+}
+
+.monster-card.compact {
+  min-width: 120px;
+}
+
+.monster-card.element-fire { border-bottom: 3px solid #ef4444; }
+.monster-card.element-water { border-bottom: 3px solid #3b82f6; }
+.monster-card.element-wind { border-bottom: 3px solid #22c55e; }
+.monster-card.element-earth { border-bottom: 3px solid #a9732e; }
+.monster-card.element-shadow { border-bottom: 3px solid #7c3aed; }
+
+.monster-avatar {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.monster-name, .monster-name-compact {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.monster-name-compact {
+  font-size: 0.875rem;
+}
+
+.monster-details {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+.monster-streak {
+  margin: 0.5rem 0;
+}
+
+.streak-flames {
+  font-size: 1.25rem;
+}
+
+.streak-stage {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray);
+}
+
+.monster-stats {
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+/* =============================================
+   WALLET PAGE
+   ============================================= */
+.balance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.balance-card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.balance-card.cashback {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: var(--white);
+}
+
+.balance-label {
+  display: block;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+}
+
+.balance-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.withdraw-section {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.withdraw-form {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.withdraw-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+/* =============================================
+   PROFILE PAGE
+   ============================================= */
+.profile-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.referral-code {
+  background: var(--light);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.profile-stats .stat {
+  text-align: center;
+}
+
+.profile-stats .label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+.profile-stats .value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--gray);
+}
+
+.monster-actions {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--gray);
+}
+
+.empty-state p {
+  margin-bottom: 1rem;
+}
+
+/* =============================================
+   LOADING
+   ============================================= */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  font-size: 1.25rem;
+  color: var(--gray);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header-stats {
+    order: 3;
+  }
+
+  .navigation {
+    justify-content: flex-start;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .egg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quest-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
