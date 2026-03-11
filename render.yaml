@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: hatchme-api
+    env: node
+    region: Singapore
+    buildCommand: npm install
+    startCommand: node part2-api.js
+    envVars:
+      - key: DATABASE_URL
+        fromService: postgres
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: "10000"
+
+  - type: postgres
+    name: hatchme-db
+    plan: free
+    region: Singapore
+    postgresVersion: 15
